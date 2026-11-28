@@ -80,9 +80,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--aco);box-shadow:0 0 0
 .msg-erro{font-size:14px;color:var(--erro);display:none}
 .campo.invalido .msg-erro{display:block}
 .opcoes{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.opcao{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--field);transition:border-color .15s,background .15s;min-height:48px}
+.opcao{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;font-weight:400!important;font-size:15px!important;line-height:1.5;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--field);transition:border-color .15s,background .15s;min-height:48px}
 .opcao:hover{border-color:var(--aco)}
-.opcao input{width:20px;height:20px;margin:2px 0 0;accent-color:#0E1B2C;flex:none}
+.opcao input{width:20px;height:20px;margin:1px 0 0;accent-color:#0E1B2C;flex:none}
 .opcao:has(input:checked){border-color:var(--noite);background:light-dark(#F7F3EA,#1A2D47)}
 :root:not([data-theme=light]) .opcao input{accent-color:light-dark(#0E1B2C,#F2A93B)}
 .opcao:has(input:focus-visible){outline:3px solid var(--luz);outline-offset:2px}
@@ -94,7 +94,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--aco);box-shadow:0 0 0
 :root:not([data-theme=light]) .btn.prim{background:light-dark(#0E1B2C,#F2A93B);color:light-dark(#F7F3EA,#0E1B2C)}
 .btn.sec{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn[disabled]{opacity:.6;cursor:wait;transform:none}
-.status{font-size:15px;color:var(--erro);margin-top:14px;min-height:1.5em}
+.status{font-size:15px;color:var(--erro);margin-top:10px;min-height:0}.status:empty{display:none}
 .passo{animation:entra .4s ease}
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -375,8 +375,10 @@ rodape,footer{display:block;text-align:center;font-size:13px;color:var(--muted);
       return;
     }
     if (ENDPOINT){
-      const r = await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({}, dados, { enviadoEm: agora })) });
-      if (!r.ok) throw new Error('http ' + r.status);
+      let r;
+      try { r = await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({}, dados, { enviadoEm: agora })) }); }
+      catch(e){ throw { code: 'rede' }; }
+      if (!r.ok){ let motivo = ''; try { motivo = (await r.json()).motivo || ''; } catch(e){} throw { code: 'http', status: r.status, motivo }; }
       return;
     }
     throw { code: 'sem_banco' };
@@ -403,7 +405,9 @@ rodape,footer{display:block;text-align:center;font-size:13px;color:var(--muted);
         c === 'invalid_argument' ? 'Seu acesso a esta página não permite enviar respostas. Peça à organizadora o link de participante.' :
         c === 'quota_exceeded' ? 'O limite de respostas foi atingido. Avise a organizadora, por favor.' :
         c === 'sem_banco' ? 'Não conseguimos conectar ao banco de dados agora. Suas respostas continuam aqui: tente enviar de novo em instantes.' :
-        'Não foi possível enviar agora. Suas respostas continuam aqui: tente de novo em instantes.';
+        c === 'http' && err.motivo === 'dados_invalidos' ? 'Algum campo não foi aceito. Confira o e-mail e o WhatsApp e tente de novo.' :
+        'Não foi possível enviar agora. Suas respostas continuam aqui: tente de novo em instantes.' +
+          (c === 'rede' ? ' (código: sem resposta do servidor)' : c === 'http' ? ' (código: ' + err.status + (err.motivo ? ' · ' + err.motivo : '') + ')' : '');
     } finally { btn.disabled = false; btn.textContent = jaExiste ? 'Atualizar respostas' : 'Enviar respostas'; }
   });
   $('editar').addEventListener('click', () => { $('ok').hidden = true; form.hidden = false; mostrar(0); });
