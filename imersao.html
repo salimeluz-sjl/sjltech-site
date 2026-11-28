@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boas-vindas · Imersão em IA</title>
+<meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B2C'/%3E%3Crect x='16' y='14' width='13' height='72' rx='6.5' fill='%23F7F3EA'/%3E%3Crect x='16' y='73' width='70' height='13' rx='6.5' fill='%23F7F3EA'/%3E%3Crect x='36' y='38' width='13' height='28' rx='6.5' fill='%23F7F3EA' fill-opacity='0.7'/%3E%3Crect x='36' y='53' width='30' height='13' rx='6.5' fill='%23F7F3EA' fill-opacity='0.7'/%3E%3Ccircle cx='70' cy='32' r='11' fill='%23F2A93B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* VOICE: acolhedora e profissional; frases curtas, tom de boas-vindas da SJL.
+   IDEA: o "L" em camadas da marca é o progresso: cada etapa concluída acende uma camada; ao enviar, nasce o ponto de luz.
+   PICTURE: o formulário em uma coluna calma, com o símbolo em camadas ao lado servindo de indicador de etapas.
+   COLOUR and TYPE: noite #0E1B2C domina, papel #F7F3EA apoia, âmbar #F2A93B só como luz (até 10%); Space Grotesk + Inter.
+   LAYOUT: faixa noite com marca e título; corpo com indicador de etapas à esquerda e formulário à direita; painel de respostas só para a dona. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F7F3EA,#0B1624);--ink:light-dark(#0E1B2C,#F7F3EA);--muted:light-dark(#4A5565,#C2C9D3);
+  --card:light-dark(#FFFFFF,#13233A);--line:light-dark(#E4E1D8,#24364F);--field:light-dark(#FFFFFF,#0E1B2C);
+  --aco:#5B6B80;--noite:#0E1B2C;--luz:#F2A93B;--ambar:light-dark(#8F5508,#F2A93B);--erro:light-dark(#B42318,#FF8A7A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk","Segoe UI",Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--luz);outline-offset:3px}
+
+/* faixa da marca */
+.topo{background:radial-gradient(900px 420px at 85% 0%,#17304d 0%,var(--noite) 65%);color:#F7F3EA;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(84px,9vw,120px)}
+.wrap{max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:clamp(28px,4vw,48px)}
+.brand b{font-family:"Space Grotesk",Arial,sans-serif;font-size:24px;letter-spacing:-.02em;line-height:1}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.12em;color:#AEB7C4;margin-top:3px}
+.topo .kicker{color:var(--luz);font-weight:600;font-size:15px;margin-bottom:12px}
+.topo .lede{color:#C9CFD8;font-size:18px;max-width:62ch;margin-top:18px}
+.selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.selo{font-size:13px;font-weight:500;color:#DCE1E8;border:1px solid #2A3E5A;border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.03)}
+
+/* corpo */
+.corpo{padding:0 max(5vw,16px) 64px;margin-top:clamp(-84px,-7vw,-60px)}
+.grade{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.lado{position:sticky;top:24px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.simbolo{width:100%;max-width:200px;aspect-ratio:1;display:block;margin:0 auto 18px}
+.simbolo rect,.simbolo circle{transition:fill .5s ease,opacity .5s ease,transform .6s ease}
+.simbolo .cam{fill:light-dark(#D9D4C8,#2A3E5A)}
+.simbolo .cam.on{fill:light-dark(#0E1B2C,#F7F3EA)}
+.simbolo .ponto{fill:var(--luz);opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3)}
+.simbolo .ponto.on{opacity:1;transform:scale(1)}
+.simbolo .halo{fill:var(--luz);opacity:0}
+.simbolo .halo.on{opacity:.18}
+.etapas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.etapas li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:15px;color:var(--muted)}
+.etapas li span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:600 14px "Space Grotesk",Arial,sans-serif;background:light-dark(#EFEBE1,#24364F);flex:none}
+.etapas li.atual{color:var(--ink);font-weight:600;background:light-dark(#F7F3EA,#0E1B2C)}
+.etapas li.atual span{background:var(--noite);color:#F7F3EA}
+.etapas li.feita span{background:var(--luz);color:#0E1B2C}
+.tempo{font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
+
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3.4vw,40px);box-shadow:0 18px 40px rgba(14,27,44,.08)}
+.aviso{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:light-dark(#FFF6E6,#2A2312);border:1px solid light-dark(#F2D39C,#5A4520);font-size:15px;margin-bottom:22px}
+.aviso i{width:10px;height:10px;border-radius:50%;background:var(--luz);margin-top:7px;flex:none}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-head small{color:var(--ambar);font-weight:600;font-size:14px}
+.sec-head p{color:var(--muted)}
+fieldset{border:0;margin:0;padding:0}
+.campos{display:flex;flex-direction:column;gap:22px}
+.campo{display:flex;flex-direction:column;gap:8px}
+.campo label,.campo legend{font-weight:600;font-size:16px;padding:0}
+.campo .dica{font-size:14px;color:var(--muted);font-weight:400}
+.req{color:var(--ambar);white-space:nowrap}
+.dupla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;min-height:48px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);font:16px/1.5 Inter,"Segoe UI",Arial,sans-serif;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:112px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--aco);box-shadow:0 0 0 3px rgba(242,169,59,.35)}
+.campo.invalido input,.campo.invalido textarea{border-color:var(--erro)}
+.msg-erro{font-size:14px;color:var(--erro);display:none}
+.campo.invalido .msg-erro{display:block}
+.opcoes{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.opcao{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--field);transition:border-color .15s,background .15s;min-height:48px}
+.opcao:hover{border-color:var(--aco)}
+.opcao input{width:20px;height:20px;margin:2px 0 0;accent-color:#0E1B2C;flex:none}
+.opcao:has(input:checked){border-color:var(--noite);background:light-dark(#F7F3EA,#1A2D47)}
+:root:not([data-theme=light]) .opcao input{accent-color:light-dark(#0E1B2C,#F2A93B)}
+.opcao:has(input:focus-visible){outline:3px solid var(--luz);outline-offset:2px}
+.campo.invalido .opcao{border-color:var(--erro)}
+.acoes{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:10px;font:600 16px Inter,Arial,sans-serif;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.prim{background:var(--noite);color:#F7F3EA;margin-left:auto}
+:root:not([data-theme=light]) .btn.prim{background:light-dark(#0E1B2C,#F2A93B);color:light-dark(#F7F3EA,#0E1B2C)}
+.btn.sec{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
+.status{font-size:15px;color:var(--erro);margin-top:14px;min-height:1.5em}
+.passo{animation:entra .4s ease}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sucesso */
+.ok{text-align:center;padding:clamp(16px,3vw,32px) 0}
+.ok svg{width:96px;height:96px;margin:0 auto 18px;display:block}
+.ok p{color:var(--muted);max-width:52ch;margin:14px auto 0}
+.ok .btn{margin-top:26px}
+
+/* painel da organizadora */
+.painel{max-width:1080px;margin:28px auto 0}
+.painel .cartao{padding:clamp(20px,3vw,32px)}
+.painel-topo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.painel-topo p{color:var(--muted);font-size:15px;margin-top:6px}
+.numeros{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.num{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:140px}
+.num small{display:block;font-size:13px;color:var(--muted)}
+.num b{font:700 28px "Space Grotesk",Arial,sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+td.hora{white-space:nowrap;color:var(--muted)}
+.vazio{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+details.resp summary{cursor:pointer;color:var(--ambar);font-weight:600}
+details.resp dl{margin:8px 0 0;display:grid;gap:6px}
+details.resp dt{font-size:12px;color:var(--muted)}
+details.resp dd{margin:0}
+rodape,footer{display:block;text-align:center;font-size:13px;color:var(--muted);padding:0 16px 40px}
+
+@media(max-width:860px){
+  .grade{grid-template-columns:minmax(0,1fr)}
+  .lado{position:static;display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:16px}
+  .simbolo{max-width:72px;margin:0}
+  .etapas{flex-direction:row;flex-wrap:wrap;gap:4px}
+  .etapas li{padding:6px 8px;font-size:14px}
+  .etapas li b{display:none}
+  .etapas li.atual b{display:inline}
+  .tempo{display:none}
+}
+@media(max-width:600px){
+  .dupla{grid-template-columns:minmax(0,1fr)}
+  table{font-size:13px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:12px}
+  .acoes .btn{flex:1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <div class="brand" aria-label="SJL Soluções em Tecnologia">
+      <svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#13233A"/><rect x="16" y="14" width="13" height="72" rx="6.5" fill="#F7F3EA"/><rect x="16" y="73" width="70" height="13" rx="6.5" fill="#F7F3EA"/><rect x="36" y="38" width="13" height="28" rx="6.5" fill="#F7F3EA" fill-opacity=".7"/><rect x="36" y="53" width="30" height="13" rx="6.5" fill="#F7F3EA" fill-opacity=".7"/><circle cx="70" cy="32" r="11" fill="#F2A93B"/></svg>
+      <div><b>SJL</b><small>SOLUÇÕES EM TECNOLOGIA</small></div>
+    </div>
+    <p class="kicker">Imersão online · IA no DHO</p>
+    <h1>Formulário de Boas-Vindas</h1>
+    <p class="lede">Olá! Que alegria ter você com a gente nessa jornada. Preparamos este formulário rapidinho (leva menos de 3 minutos) para conhecermos melhor o seu momento atual e deixarmos o conteúdo da nossa imersão ainda mais alinhado com o que você precisa.</p>
+    <div class="selos"><span class="selo">Menos de 3 minutos</span><span class="selo">3 etapas</span><span class="selo">Dados protegidos pela LGPD</span></div>
+  </div>
+</header>
+
+<main class="corpo">
+  <div class="grade">
+    <aside class="lado" aria-label="Progresso">
+      <svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="halo" id="halo" cx="70" cy="32" r="20"/>
+        <rect class="cam" id="cam1" x="16" y="14" width="13" height="72" rx="6.5"/>
+        <rect class="cam" id="cam2" x="16" y="73" width="70" height="13" rx="6.5"/>
+        <rect class="cam" id="cam3a" x="36" y="38" width="13" height="28" rx="6.5" opacity=".75"/>
+        <rect class="cam" id="cam3b" x="36" y="53" width="30" height="13" rx="6.5" opacity=".75"/>
+        <circle class="ponto" id="ponto" cx="70" cy="32" r="11"/>
+      </svg>
+      <ol class="etapas" id="etapas">
+        <li><span>1</span><b>Identificação e contato</b></li>
+        <li><span>2</span><b>Perfil e momento atual</b></li>
+        <li><span>3</span><b>Expectativas</b></li>
+      </ol>
+      <p class="tempo">Cada etapa concluída acende uma camada do nosso símbolo.</p>
+    </aside>
+
+    <section class="cartao" aria-live="polite">
+      <div class="aviso" id="avisoJa" hidden><i></i><p>Você já respondeu este formulário. Seus dados estão abaixo: é só ajustar o que quiser e enviar de novo.</p></div>
+
+      <form id="form" novalidate>
+        <!-- Etapa 1 -->
+        <div class="passo" data-passo="0">
+          <div class="sec-head"><small>Etapa 1 de 3</small><h2>Identificação e contato</h2></div>
+          <div class="campos">
+            <div class="campo"><label for="nome">Nome completo <span class="req">*</span></label><input type="text" id="nome" name="nome" autocomplete="name" required maxlength="120"><span class="msg-erro">Conte seu nome completo.</span></div>
+            <div class="campo"><label for="apelido">Como você prefere ser chamada(o)? <span class="req">*</span></label><input type="text" id="apelido" name="apelido" autocomplete="nickname" required maxlength="60"><span class="msg-erro">Diga como prefere ser chamada(o).</span></div>
+            <div class="dupla">
+              <div class="campo"><label for="whatsapp">WhatsApp (com DDD) <span class="req">*</span></label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel-national" inputmode="numeric" placeholder="(48) 99999-9999" required maxlength="16"><span class="msg-erro">Informe um número com DDD.</span></div>
+              <div class="campo"><label for="instagram">Perfil no Instagram (@)</label><input type="text" id="instagram" name="instagram" placeholder="@seuperfil" maxlength="40"></div>
+            </div>
+            <div class="campo"><label for="email">E-mail <span class="req">*</span> <span class="dica">para envio do link da sala online e materiais</span></label><input type="email" id="email" name="email" autocomplete="email" required maxlength="120"><span class="msg-erro">Informe um e-mail válido.</span></div>
+          </div>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="passo" data-passo="1" hidden>
+          <div class="sec-head"><small>Etapa 2 de 3</small><h2>Perfil e momento atual</h2></div>
+          <div class="campos">
+            <div class="campo"><label for="area">Qual é a sua área de atuação ou projeto atual? <span class="req">*</span></label><input type="text" id="area" name="area" required maxlength="160"><span class="msg-erro">Conte sua área ou projeto atual.</span></div>
+            <fieldset class="campo" id="campoMomento">
+              <legend>Em que momento você sente que está hoje? <span class="req">*</span></legend>
+              <div class="opcoes" id="opcoesMomento"></div>
+              <span class="msg-erro">Escolha uma opção.</span>
+            </fieldset>
+            <div class="campo"><label for="desafio">Qual é o seu maior desafio hoje nessa área? <span class="req">*</span></label><textarea id="desafio" name="desafio" required maxlength="1500"></textarea><span class="msg-erro">Conte um pouco do seu desafio.</span></div>
+          </div>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="passo" data-passo="2" hidden>
+          <div class="sec-head"><small>Etapa 3 de 3</small><h2>Expectativas para a Imersão</h2></div>
+          <div class="campos">
+            <div class="campo"><label for="motivacao">O que motivou você a se inscrever nesta imersão? <span class="req">*</span></label><textarea id="motivacao" name="motivacao" required maxlength="1500"></textarea><span class="msg-erro">Conte o que motivou você.</span></div>
+            <div class="campo"><label for="resultado">Qual resultado ou transformação você mais deseja alcançar ao final do nosso encontro? <span class="req">*</span></label><textarea id="resultado" name="resultado" required maxlength="1500"></textarea><span class="msg-erro">Conte o resultado que você espera.</span></div>
+            <div class="campo"><label for="duvidas">Existe alguma dúvida ou tema específico que você gostaria muito que fosse abordado?</label><textarea id="duvidas" name="duvidas" maxlength="1500"></textarea></div>
+            <fieldset class="campo">
+              <legend>Autorização de imagem <span class="dica">(opcional)</span></legend>
+              <label class="opcao"><input type="checkbox" id="imagem" name="imagem"><span>Autorizo o uso da minha imagem e voz em trechos gravados durante a chamada online para divulgação da empresa.</span></label>
+            </fieldset>
+            <fieldset class="campo" id="campoLgpd">
+              <legend>Proteção de dados <span class="req">*</span></legend>
+              <label class="opcao"><input type="checkbox" id="lgpd" name="lgpd" required><span>Concordo que a SJL Soluções em Tecnologia use estes dados apenas para organizar a imersão, enviar o link e os materiais, conforme a LGPD (Lei 13.709/2018).</span></label>
+              <span class="msg-erro">Para continuar, precisamos do seu aceite.</span>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="acoes">
+          <button type="button" class="btn sec" id="voltar" hidden>Voltar</button>
+          <button type="submit" class="btn prim" id="avancar">Continuar</button>
+        </div>
+        <p class="status" id="status" role="alert"></p>
+      </form>
+
+      <div class="ok" id="ok" hidden>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="70" cy="32" r="22" fill="#F2A93B" opacity=".18"/><rect x="16" y="14" width="13" height="72" rx="6.5" fill="currentColor"/><rect x="16" y="73" width="70" height="13" rx="6.5" fill="currentColor"/><rect x="36" y="38" width="13" height="28" rx="6.5" fill="currentColor" opacity=".7"/><rect x="36" y="53" width="30" height="13" rx="6.5" fill="currentColor" opacity=".7"/><circle cx="70" cy="32" r="11" fill="#F2A93B"/></svg>
+        <h2 id="okTitulo">Tudo certo!</h2>
+        <p>Recebemos suas respostas. Em breve você recebe no e-mail informado o link da sala online e os materiais da imersão. Até lá!</p>
+        <button type="button" class="btn sec" id="editar">Revisar minhas respostas</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="painel" id="painel" hidden aria-labelledby="painelTitulo">
+    <div class="cartao">
+      <div class="painel-topo">
+        <div><h2 id="painelTitulo">Respostas recebidas</h2><p>Visível só para você. Os participantes não veem esta área.</p></div>
+        <button type="button" class="btn sec" id="copiar">Copiar como CSV</button>
+      </div>
+      <div class="numeros">
+        <div class="num"><small>Inscrições</small><b id="nTotal">0</b></div>
+        <div class="num"><small>Autorizaram imagem</small><b id="nImagem">0</b></div>
+      </div>
+      <p class="status" id="painelStatus"></p>
+      <div id="lista"><p class="vazio">Carregando respostas…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>SJL Soluções em Tecnologia Ltda · CNPJ 57.012.203/0001-15 · sjltech.com.br · salime.luz@sjltech.com.br</footer>
+
+<script>
+{
+  /* Opcional: endereço de um webhook (ex.: n8n) para quando a página for hospedada fora do Claude, como em sjltech.com.br. */
+  const ENDPOINT = 'https://roundanole-n8n.cloudfy.live/webhook/sjl-imersao-inscricao';
+  const COL = 'inscricoes';
+  const MOMENTOS = [
+    'Dando os primeiros passos / tirando uma ideia do papel',
+    'Já tenho um negócio/projeto, mas quero estruturar e crescer',
+    'Em transição de carreira',
+    'Buscando reposicionamento e novos direcionamentos'
+  ];
+  const CAMPOS = [
+    ['nome','Nome completo'],['apelido','Como prefere ser chamada(o)'],['whatsapp','WhatsApp'],['email','E-mail'],['instagram','Instagram'],
+    ['area','Área de atuação / projeto'],['momento','Momento atual'],['desafio','Maior desafio'],
+    ['motivacao','Motivação'],['resultado','Resultado desejado'],['duvidas','Dúvidas / temas'],['imagem','Autoriza imagem'],['enviadoEm','Enviado em']
+  ];
+  const $ = id => document.getElementById(id);
+  const form = $('form'), passos = [...form.querySelectorAll('.passo')], etapas = [...$('etapas').children];
+  let atual = 0, db = null, uid = null, user = null, jaExiste = false, linhas = [];
+
+  $('opcoesMomento').innerHTML = MOMENTOS.map((m,i) =>
+    `<label class="opcao"><input type="radio" name="momento" id="m${i}" value="${i}" required><span>${m}</span></label>`).join('');
+
+  /* máscara do WhatsApp */
+  $('whatsapp').addEventListener('input', e => {
+    const d = e.target.value.replace(/\D/g,'').slice(0,11);
+    let v = d;
+    if (d.length > 2) v = `(${d.slice(0,2)}) ${d.slice(2)}`;
+    if (d.length > 7) v = `(${d.slice(0,2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}`;
+    e.target.value = v;
+  });
+  $('instagram').addEventListener('blur', e => {
+    const v = e.target.value.trim().replace(/\s+/g,'');
+    e.target.value = v && !v.startsWith('@') ? '@' + v : v;
+  });
+
+  function valido(el){
+    const v = el.value.trim();
+    if (!el.required) return true;
+    if (el.type === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if (el.type === 'tel') return v.replace(/\D/g,'').length >= 10;
+    if (el.type === 'checkbox') return el.checked;
+    return v.length >= 2;
+  }
+  function validarPasso(i){
+    let ok = true, primeiro = null;
+    passos[i].querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea,input[type=checkbox][required]').forEach(el => {
+      const c = el.closest('.campo'), bom = valido(el);
+      c.classList.toggle('invalido', !bom);
+      if (!bom){ ok = false; primeiro = primeiro || el; }
+    });
+    const radios = passos[i].querySelectorAll('input[type=radio]');
+    if (radios.length && ![...radios].some(r => r.checked)){
+      $('campoMomento').classList.add('invalido'); ok = false; primeiro = primeiro || radios[0];
+    } else if (radios.length) $('campoMomento').classList.remove('invalido');
+    if (primeiro) primeiro.focus();
+    return ok;
+  }
+  form.addEventListener('input', e => { const c = e.target.closest('.campo'); if (c && c.classList.contains('invalido') && (e.target.type === 'radio' || valido(e.target))) c.classList.remove('invalido'); });
+
+  function luz(n, enviado){
+    $('cam1').classList.toggle('on', n >= 1);
+    $('cam2').classList.toggle('on', n >= 2);
+    $('cam3a').classList.toggle('on', n >= 3); $('cam3b').classList.toggle('on', n >= 3);
+    $('ponto').classList.toggle('on', !!enviado); $('halo').classList.toggle('on', !!enviado);
+  }
+  function mostrar(i){
+    atual = i;
+    passos.forEach((p,k) => p.hidden = k !== i);
+    etapas.forEach((li,k) => { li.className = k < i ? 'feita' : k === i ? 'atual' : ''; li.setAttribute('aria-current', k === i ? 'step' : 'false'); });
+    $('voltar').hidden = i === 0;
+    $('avancar').textContent = i === passos.length - 1 ? (jaExiste ? 'Atualizar respostas' : 'Enviar respostas') : 'Continuar';
+    $('status').textContent = '';
+    luz(i, false);
+    rascunho();
+  }
+  $('voltar').addEventListener('click', () => { mostrar(atual - 1); passos[atual].scrollIntoView({behavior:'smooth', block:'start'}); });
+
+  function coletar(){
+    const m = form.querySelector('input[name=momento]:checked');
+    return {
+      nome: $('nome').value.trim(), apelido: $('apelido').value.trim(), whatsapp: $('whatsapp').value.trim(),
+      email: $('email').value.trim().toLowerCase(), instagram: $('instagram').value.trim(),
+      area: $('area').value.trim(), momento: m ? MOMENTOS[+m.value] : '', desafio: $('desafio').value.trim(),
+      motivacao: $('motivacao').value.trim(), resultado: $('resultado').value.trim(), duvidas: $('duvidas').value.trim(),
+      imagem: $('imagem').checked, lgpd: $('lgpd').checked
+    };
+  }
+  function preencher(d){
+    ['nome','apelido','whatsapp','email','instagram','area','desafio','motivacao','resultado','duvidas'].forEach(k => { if (typeof d[k] === 'string') $(k).value = d[k]; });
+    const i = MOMENTOS.indexOf(d.momento); if (i >= 0) $('m' + i).checked = true;
+    $('imagem').checked = !!d.imagem; $('lgpd').checked = !!d.lgpd;
+  }
+  function rascunho(){ try { localStorage.setItem('sjl-imersao-rascunho', JSON.stringify(coletar())); } catch(e){} }
+  try { const r = JSON.parse(localStorage.getItem('sjl-imersao-rascunho') || 'null'); if (r) preencher(r); } catch(e){}
+  form.addEventListener('change', rascunho);
+
+  async function salvar(dados){
+    const agora = new Date().toISOString();
+    if (db && uid){
+      const ref = db.doc(COL + '/' + uid);
+      const corpo = Object.assign({}, dados, { atualizadoEm: agora, enviadoEm: jaExiste && dados.enviadoEm ? dados.enviadoEm : agora });
+      try { await ref.set(corpo); }
+      catch(e){
+        if (e && e.code === 'unavailable'){ await new Promise(r => setTimeout(r, 800 + Math.random()*700)); await ref.set(corpo); }
+        else throw e;
+      }
+      return;
+    }
+    if (ENDPOINT){
+      const r = await fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(Object.assign({}, dados, { enviadoEm: agora })) });
+      if (!r.ok) throw new Error('http ' + r.status);
+      return;
+    }
+    throw { code: 'sem_banco' };
+  }
+
+  let enviadoEmOriginal = '';
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validarPasso(atual)) return;
+    if (atual < passos.length - 1){ mostrar(atual + 1); luz(atual, false); passos[atual].scrollIntoView({behavior:'smooth', block:'start'}); return; }
+    const btn = $('avancar'); btn.disabled = true; btn.textContent = 'Enviando…'; $('status').textContent = '';
+    try {
+      const dados = coletar(); if (enviadoEmOriginal) dados.enviadoEm = enviadoEmOriginal;
+      await salvar(dados);
+      try { localStorage.removeItem('sjl-imersao-rascunho'); } catch(e){}
+      $('okTitulo').textContent = jaExiste ? 'Respostas atualizadas!' : 'Tudo certo, ' + (dados.apelido || dados.nome.split(' ')[0]) + '!';
+      jaExiste = true;
+      form.hidden = true; $('avisoJa').hidden = true; $('ok').hidden = false;
+      etapas.forEach(li => li.className = 'feita'); luz(3, true);
+      $('ok').scrollIntoView({behavior:'smooth', block:'center'});
+    } catch(err){
+      const c = err && err.code;
+      $('status').textContent =
+        c === 'invalid_argument' ? 'Seu acesso a esta página não permite enviar respostas. Peça à organizadora o link de participante.' :
+        c === 'quota_exceeded' ? 'O limite de respostas foi atingido. Avise a organizadora, por favor.' :
+        c === 'sem_banco' ? 'Não conseguimos conectar ao banco de dados agora. Suas respostas continuam aqui: tente enviar de novo em instantes.' :
+        'Não foi possível enviar agora. Suas respostas continuam aqui: tente de novo em instantes.';
+    } finally { btn.disabled = false; btn.textContent = jaExiste ? 'Atualizar respostas' : 'Enviar respostas'; }
+  });
+  $('editar').addEventListener('click', () => { $('ok').hidden = true; form.hidden = false; mostrar(0); });
+
+  /* painel da organizadora */
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dataBR = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}); };
+  function renderLista(){
+    $('nTotal').textContent = linhas.length;
+    $('nImagem').textContent = linhas.filter(d => d.imagem).length;
+    if (!linhas.length){ $('lista').innerHTML = '<p class="vazio">Nenhuma resposta ainda. Assim que alguém enviar, aparece aqui na hora.</p>'; return; }
+    $('lista').innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>Contato</th><th>Área</th><th>Momento</th><th>Recebido</th><th>Respostas</th></tr></thead><tbody>${
+      linhas.map(d => `<tr><td><strong>${esc(d.nome)}</strong><br><span style="color:var(--muted)">${esc(d.apelido)}</span></td><td>${esc(d.whatsapp)}<br>${esc(d.email)}${d.instagram ? '<br>' + esc(d.instagram) : ''}</td><td>${esc(d.area)}</td><td>${esc(d.momento)}</td><td class="hora">${esc(dataBR(d.enviadoEm))}</td><td><details class="resp"><summary>Ver</summary><dl><dt>Maior desafio</dt><dd>${esc(d.desafio)}</dd><dt>Motivação</dt><dd>${esc(d.motivacao)}</dd><dt>Resultado desejado</dt><dd>${esc(d.resultado)}</dd><dt>Dúvidas / temas</dt><dd>${esc(d.duvidas) || '—'}</dd><dt>Autoriza imagem</dt><dd>${d.imagem ? 'Sim' : 'Não'}</dd></dl></details></td></tr>`).join('')
+    }</tbody></table></div>`;
+  }
+  $('copiar').addEventListener('click', async () => {
+    const cel = v => '"' + String(typeof v === 'boolean' ? (v ? 'Sim' : 'Não') : (v ?? '')).replace(/"/g,'""') + '"';
+    const csv = [CAMPOS.map(c => cel(c[1])).join(';')].concat(linhas.map(d => CAMPOS.map(c => cel(c[0] === 'enviadoEm' ? dataBR(d.enviadoEm) : d[c[0]])).join(';'))).join('\n');
+    try { await navigator.clipboard.writeText(csv); $('copiar').textContent = 'CSV copiado!'; }
+    catch(e){ $('copiar').textContent = 'Não foi possível copiar'; }
+    setTimeout(() => $('copiar').textContent = 'Copiar como CSV', 2200);
+  });
+
+  async function iniciar(){
+    if (!window.claude || !window.claude.use) return;
+    try { [db, user] = await Promise.all([claude.use('db'), claude.use('user')]); } catch(e){ return; }
+    if (!db || !user) return;
+    try { uid = await user.id(); } catch(e){}
+    if (uid){
+      try {
+        const s = await db.doc(COL + '/' + uid).get();
+        if (s.exists){ const d = s.data(); jaExiste = true; enviadoEmOriginal = d.enviadoEm || ''; preencher(d); $('avisoJa').hidden = false; mostrar(atual); }
+      } catch(e){}
+    }
+    let dona = false;
+    try { dona = !!(await user.isOwner()) || !!(await user.canEdit()); } catch(e){}
+    if (!dona) return;
+    $('painel').hidden = false;
+    const timer = setTimeout(() => { $('painelStatus').textContent = 'As respostas ainda não chegaram. Elas aparecem assim que o banco responder.'; }, 10000);
+    db.collection(COL).orderBy('enviadoEm', 'desc').onSnapshot(snap => {
+      if (!snap.metadata.fromCache){ clearTimeout(timer); $('painelStatus').textContent = ''; }
+      linhas = snap.docs.map(d => d.data()).filter(Boolean);
+      renderLista();
+    }, err => { clearTimeout(timer); $('painelStatus').textContent = 'Não foi possível carregar as respostas agora.'; });
+  }
+  mostrar(0);
+  iniciar();
+}
+</script>
+</body>
+</html>
